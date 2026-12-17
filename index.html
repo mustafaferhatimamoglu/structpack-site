@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StructPack — NAS yedekleri için kayıpsız sıkıştırma</title>
+<meta name="description" content="NAS için yedekleme modülü ve açık dosya formatı. Log ve veritabanı yedeklerini kayıpsız sıkıştırır. Pilot kurumlara ilk 6 ay ücretsiz.">
+<link rel="canonical" href="https://structpack.zettai.com.tr/">
+<link rel="alternate" hreflang="tr" href="https://structpack.zettai.com.tr/">
+<link rel="alternate" hreflang="en" href="https://structpack.zettai.com.tr/en/">
+<link rel="alternate" hreflang="x-default" href="https://structpack.zettai.com.tr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StructPack">
+<meta property="og:title" content="StructPack — NAS yedekleri için kayıpsız sıkıştırma">
+<meta property="og:description" content="NAS için yedekleme modülü ve açık dosya formatı. Pilot kurum arıyoruz; ilk 6 ay ücretsiz.">
+<meta property="og:url" content="https://structpack.zettai.com.tr/">
+<meta property="og:image" content="https://structpack.zettai.com.tr/assets/og-tr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StructPack — NAS yedekleri için kayıpsız sıkıştırma">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b3a75">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="5" rx="1.5"/><rect x="3" y="10.5" width="18" height="5" rx="1.5" opacity=".7"/><rect x="7" y="17.5" width="10" height="3" rx="1.5" opacity=".45"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top"><svg width="24" height="24" aria-hidden="true"><use href="#i-logo"/></svg><span>StructPack</span></a>
+    <nav class="nav" aria-label="Bölümler">
+      <a href="#cozum">Çözüm</a>
+      <a href="#olcumler">Ölçümler</a>
+      <a href="#pilot">Pilot</a>
+      <a href="#hakkinda">Hakkında</a>
+    </nav>
+    <div class="topbar-actions">
+      <a class="lang" href="en/" hreflang="en" lang="en">EN</a>
+      <a class="btn btn-sm" href="#iletisim">İletişim</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="pill"><span class="dot"></span>Geliştirme aşamasında · Pilot kurum arıyoruz</p>
+      <h1>Yedekleriniz için kayıpsız sıkıştırma.</h1>
+      <p class="lead">StructPack, NAS'ınızda çalışacak bir yedekleme modülü ve açık bir dosya formatıdır. Log, veritabanı ve CSV yedeklerini daha az yer kaplayacak şekilde sıkıştırır. Geri yüklenen her dosya, SHA-256 özetiyle orijinaline karşı denetlenir.</p>
+      <div class="cta-row">
+        <a class="btn" href="#iletisim">Pilot için yazın</a>
+        <a class="btn btn-ghost" href="#pilot">Pilot koşulları</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head" aria-hidden="true"><span class="pd"></span><span class="pd"></span><span class="pd"></span><span class="panel-title">Her gece</span></div>
+      <ol class="pipe" role="list">
+        <li><span class="pipe-n" aria-hidden="true">1</span><div><strong>Yedek sürümü alınır</strong><span>Yedek klasörünün o geceki hâli kaydedilir</span></div></li>
+        <li><span class="pipe-n" aria-hidden="true">2</span><div><strong>Tekrarlar ayıklanır</strong><span>Daha önce saklanmış veri ikinci kez yazılmaz</span></div></li>
+        <li><span class="pipe-n" aria-hidden="true">3</span><div><strong>Sıkıştırılır</strong><span>NAS boştayken açık SPK2.1 formatına çevrilir</span></div></li>
+        <li><span class="pipe-n" aria-hidden="true">4</span><div><strong>Doğrulanır</strong><span>Her arşiv paketi SHA-256 ile denetlenir</span></div></li>
+      </ol>
+      <div class="panel-foot"><span>Durum</span><span class="tag">v0.1 prototip</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="sorun" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span>01</span> Sorun</p>
+      <h2>Yedek verisi büyüyor, maliyet de onunla birlikte artıyor.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="item-v"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+        <h3>Sürekli büyüyen veri</h3><p>Log ve veritabanı yedekleri her yıl artıyor; her gece yeni bir kopya ekleniyor, yeni disk gerekiyor.</p></div>
+      <div class="item-v"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3>Zor seçimler</h3><p>Ya yedekler daha kısa süre saklanıyor ya da maliyet artıyor.</p></div>
+      <div class="item-v"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <h3>Kapalı formatlar</h3><p>Yedeğin yıllar sonra hangi programla açılabileceği belirsiz kalıyor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cozum" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span>02</span> Çözüm</p>
+      <h2>NAS'ınıza eklenecek bir yedekleme modülü.</h2>
+      <p class="sec-lead">Mevcut klasörlerinizi değiştirmez; yalnızca kendi arşiv klasörüne yazar. Yedek verisi NAS'ınızda işlenir ve saklanır; pilotta yalnızca izin verdiğiniz örnek dosyalar bizimle paylaşılır.</p>
+    </div>
+    <div class="grid-2c">
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16M9 4l-3 4 3 4M15 12l3 4-3 4"/></svg>
+        <h3>Kayıpsız sıkıştırma</h3><p>Log, SQL, CSV ve JSON gibi yapılandırılmış veri için tasarlandı. Tekrar eden veri bir kez saklanır. Şifreli ya da zaten sıkıştırılmış veride (görüntü, ZIP) kazanç beklenmez.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <h3>Doğrulama</h3><p>Arşiv paketleri SHA-256 ile denetlenir. Geri yüklenen dosyanın özeti tutmazsa dosya yazılmaz. İkinci bir kopya (ikinci NAS ya da harici disk) varsa, bozuk paket oradan alınarak onarılır. Bu, prototipte bir pakete bilerek hata eklenerek denendi.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <h3>Arşivde arama</h3><p>Nadir bir kayıt aranırken arşivin yalnızca ilgili bölümleri açılır. Arşivde olmayan bir metnin kısmi araması ise tüm bölümleri açar ve dosyayı baştan sona açıp taramaktan daha yavaştır.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>
+        <h3>Açık format</h3><p>SPK1.1 ve SPK2.1 format tanımları ve test vektörleri açıktır (Apache-2.0). SPK1.1 için bağımsız bir çözücü var; SPK2.1 için henüz yok. Sıkıştırma motoru kapalıdır.</p></div>
+    </div>
+
+    <div class="platforms">
+      <h3 class="sub-title">Platformlar</h3>
+      <ul class="plat" role="list">
+        <li><strong>Synology DSM</strong><span class="tag">ilk hedef · geliştiriliyor</span></li>
+        <li><strong>Windows</strong><span class="tag">geliştiriliyor</span></li>
+        <li><strong>Diğer NAS cihazları</strong><span class="tag tag-muted">ilerleyen dönemde eklenecek</span></li>
+      </ul>
+      <p class="note">Modül prototipi şimdiye kadar bir Linux bilgisayarda, 5 günlük benzetimle denendi. Eski yedek sürümlerini silme özelliği henüz yok.</p>
+    </div>
+  </div>
+</section>
+
+<section id="olcumler" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span>03</span> Ölçümler</p>
+      <h2>Kamuya açık veri setlerinde ölçüldü.</h2>
+      <p class="sec-lead">Log, CSV, SQL ve JSON Lines türünde 18 veri dilimi (toplam 177,6 MiB); müşteri verisi değil. Her dilim zstd, xz, brotli ve 7-Zip'in yüksek ayarlarıyla da sıkıştırıldı ve en küçük sonuçla karşılaştırıldı.</p>
+    </div>
+    <div class="stats stats-2">
+      <div class="stat"><span class="stat-v">%22,7</span><span class="stat-l">18 dilimin toplamında, her dilimin en küçük karşılaştırma sonucundan daha küçük arşiv. 13 dilimde önde, 5 dilimde geride.</span></div>
+      <div class="stat"><span class="stat-v">%2,57</span><span class="stat-l">Tek dosya: bir süper bilgisayarın (BlueGene/L) 127 MiB'lık sistem logunda arşiv boyutu, orijinaline oranla. Aynı dosyada zstd-19: %4,46.</span></div>
+    </div>
+    <ul class="limits" role="list">
+      <li>Geride kaldığı 5 dilimde en büyük fark JSON Lines verisinde (%10–22), çoğunlukla 7-Zip'e karşı.</li>
+      <li>Şifreli ya da zaten sıkıştırılmış veri ölçülmedi; bu veride kazanç beklenmez.</li>
+      <li>Hız ölçümleri tek bir Windows bilgisayarda alınmış ön ölçümlerdir; NAS donanımında hız henüz ölçülmedi.</li>
+    </ul>
+    <p class="note">Yöntem, veri setleri ve tüm sonuçlar: <a href="https://github.com/mustafaferhatimamoglu/structpack">github.com/mustafaferhatimamoglu/structpack</a></p>
+  </div>
+</section>
+
+<section id="kimler" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span>04</span> Kimler için</p>
+      <h2>Yedek hacmi hızla artan kurumlar için.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 7.5v6M9 10.5h6M9 21v-3h6v3"/></svg>
+        <h3>Hastaneler</h3><p>Bilgi sistemi veritabanı yedekleri ve uzun süre saklanan sistem logları.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l5 3V10l5 3V6l8 4v11z"/><path d="M3 21h18"/></svg>
+        <h3>Üretim firmaları</h3><p>Makine ve sensör kayıtları, ERP ve üretim veritabanı yedekleri.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M12 15c1-.6 2.4-1 4-1 3 0 6 2 6 5"/></svg>
+        <h3>BT bayileri</h3><p>Müşterilerine NAS ve yedekleme hizmeti sunan firmalar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pilot" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span>05</span> Pilot</p>
+      <h2>İlk 6 ay ücretsiz.</h2>
+      <p class="sec-lead">StructPack'i gerçek yedek verisinde geliştirmek istiyoruz. İlk 6 ay ücret almıyoruz; karşılığında sonuçları ve izin verdiğiniz örnek dosyaları incelememiz gerekiyor. Sonrası için fiyat henüz belirlenmedi.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><h3>Siz ne alırsınız</h3><ul class="mini" role="list"><li>İlk 6 ay ücretsiz kullanım</li><li>Kurulumda ve kullanımda yardım</li><li>Kendi verinizde ölçülmüş sonuç</li></ul></div>
+      <div class="card"><h3>Bizim ihtiyacımız</h3><ul class="mini" role="list"><li>Sıkıştırma ve arama sonuçlarını görmek</li><li>İzin verdiğiniz örnek dosyaları incelemek</li><li>Kısa geri bildirim görüşmeleri</li></ul></div>
+      <div class="card"><h3>Veriniz</h3><ul class="mini" role="list"><li>Hangi dosyaların paylaşılacağına siz karar verirsiniz</li><li>Kişisel veri (hasta, müşteri, çalışan) içeren dosyalar ancak yazılı anlaşmayla paylaşılır</li><li>Bize paylaştığınız dosyaların ne kadar saklanacağı ve ne zaman silineceği yazılı olarak birlikte belirlenir</li></ul></div>
+    </div>
+    <p class="note"><strong>Nasıl başlanır:</strong> e-posta yazın; kısa bir görüşmede NAS'ınızı ve yedek yapınızı konuşalım.</p>
+  </div>
+</section>
+
+<section id="hakkinda" class="sec alt">
+  <div class="wrap status-grid">
+    <div class="sec-head">
+      <p class="eyebrow"><span>06</span> Hakkında</p>
+      <h2>Tek kişilik bir proje.</h2>
+      <p class="sec-lead">StructPack'i Mustafa Ferhat İmamoğlu tek başına geliştiriyor. Erciyes Üniversitesi Bilgisayar Mühendisliği mezunu; 2019'dan beri yazılım, sistem ve Ar-Ge alanında çalışıyor, kurumların sunucu, NAS ve yedekleme altyapısını yönetti.</p>
+      <p class="sec-lead">Satış ve iş geliştirme tarafında ekip arkadaşı arıyoruz.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Destek programı</dt><dd>TÜBİTAK BİGG 2027/1: Birinci Aşama'ya kabul edildi; destek kararı henüz verilmedi</dd></div>
+      <div><dt>Uygulayıcı kuruluş</dt><dd>AGÜ Teknopark, Kayseri</dd></div>
+      <div><dt>Şirket</dt><dd>Henüz kurulmadı; destek onaylanırsa kurulacak</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="iletisim" class="contact">
+  <div class="wrap contact-in">
+    <div>
+      <h2>StructPack'i kendi yedeklerinizde denemek ister misiniz?</h2>
+      <p>Pilot, iş birliği ya da sorularınız için e-posta gönderin.</p>
+    </div>
+    <div class="contact-cta">
+      <a class="btn btn-light" href="mailto:mustafaferhatimamoglu@gmail.com?subject=StructPack%20pilot">
+        <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>
+        E-posta gönderin
+      </a>
+      <span class="contact-addr">mustafaferhatimamoglu@gmail.com</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <span class="brand"><svg width="20" height="20" aria-hidden="true"><use href="#i-logo"/></svg><span>StructPack</span></span>
+    <a class="gh-link" href="https://github.com/mustafaferhatimamoglu/structpack">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="gh"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      Açık format deposu (GitHub)
+    </a>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Mustafa Ferhat İmamoğlu</span>
+    <span>Bu site çerez, analitik ya da takip kodu kullanmaz. E-postanız yalnızca size yanıt vermek için kullanılır.</span>
+  </div>
+</footer>
+
+</body>
+</html>

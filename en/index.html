@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StructPack — Lossless compression for NAS backups</title>
+<meta name="description" content="A NAS backup module and an open file format. Compresses log and database backups losslessly. Free for 6 months for pilot organizations.">
+<link rel="canonical" href="https://structpack.zettai.com.tr/en/">
+<link rel="alternate" hreflang="tr" href="https://structpack.zettai.com.tr/">
+<link rel="alternate" hreflang="en" href="https://structpack.zettai.com.tr/en/">
+<link rel="alternate" hreflang="x-default" href="https://structpack.zettai.com.tr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StructPack">
+<meta property="og:title" content="StructPack — Lossless compression for NAS backups">
+<meta property="og:description" content="A NAS backup module and an open file format. Looking for pilot organizations; free for 6 months.">
+<meta property="og:url" content="https://structpack.zettai.com.tr/en/">
+<meta property="og:image" content="https://structpack.zettai.com.tr/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StructPack — Lossless compression for NAS backups">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b3a75">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="5" rx="1.5"/><rect x="3" y="10.5" width="18" height="5" rx="1.5" opacity=".7"/><rect x="7" y="17.5" width="10" height="3" rx="1.5" opacity=".45"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top"><svg width="24" height="24" aria-hidden="true"><use href="#i-logo"/></svg><span>StructPack</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#solution">Solution</a>
+      <a href="#measurements">Measurements</a>
+      <a href="#pilot">Pilot</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="topbar-actions">
+      <a class="lang" href="../" hreflang="tr" lang="tr">TR</a>
+      <a class="btn btn-sm" href="#contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="pill"><span class="dot"></span>In development · Looking for pilot organizations</p>
+      <h1>Lossless compression for your backups.</h1>
+      <p class="lead">StructPack is a backup module that will run on your NAS, and an open file format. It compresses log, database and CSV backups so they take up less space. Every restored file is checked against the original with a SHA-256 hash.</p>
+      <div class="cta-row">
+        <a class="btn" href="#contact">Contact us about a pilot</a>
+        <a class="btn btn-ghost" href="#pilot">Pilot terms</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head" aria-hidden="true"><span class="pd"></span><span class="pd"></span><span class="pd"></span><span class="panel-title">Every night</span></div>
+      <ol class="pipe" role="list">
+        <li><span class="pipe-n" aria-hidden="true">1</span><div><strong>Snapshot</strong><span>The backup folder's state that night is saved</span></div></li>
+        <li><span class="pipe-n" aria-hidden="true">2</span><div><strong>Duplicates removed</strong><span>Data already stored is not written again</span></div></li>
+        <li><span class="pipe-n" aria-hidden="true">3</span><div><strong>Compressed</strong><span>Converted to the open SPK2.1 format while the NAS is idle</span></div></li>
+        <li><span class="pipe-n" aria-hidden="true">4</span><div><strong>Verified</strong><span>Every archive pack is checked with SHA-256</span></div></li>
+      </ol>
+      <div class="panel-foot"><span>Status</span><span class="tag">v0.1 prototype</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="problem" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span>01</span> Problem</p>
+      <h2>Backup data keeps growing, and costs grow with it.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="item-v"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+        <h3>Ever-growing data</h3><p>Log and database backups grow every year; every night adds another copy and more disks are needed.</p></div>
+      <div class="item-v"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3>Hard trade-offs</h3><p>Either backups are kept for a shorter time or costs go up.</p></div>
+      <div class="item-v"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <h3>Closed formats</h3><p>It is unclear which software will still open a backup years from now.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="solution" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span>02</span> Solution</p>
+      <h2>A backup module to be added to your NAS.</h2>
+      <p class="sec-lead">It does not change your existing folders; it writes only to its own archive folder. Backup data is processed and stored on your own NAS; in the pilot, only the sample files you approve are shared with us.</p>
+    </div>
+    <div class="grid-2c">
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16M9 4l-3 4 3 4M15 12l3 4-3 4"/></svg>
+        <h3>Lossless compression</h3><p>Designed for structured data such as logs, SQL, CSV and JSON. Duplicate data is stored once. No gain is expected on encrypted or already compressed data (images, ZIP).</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <h3>Verification</h3><p>Archive packs are checked with SHA-256. If a restored file's hash does not match, the file is not written. If a second copy exists (another NAS or an external disk), a damaged pack is repaired from it. This was tested in the prototype by deliberately corrupting a pack.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <h3>Search inside archives</h3><p>When looking up a rare record, only the relevant sections of the archive are opened. A substring search for text that is not in the archive opens every section and is slower than decompressing and scanning the whole file.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>
+        <h3>Open format</h3><p>The SPK1.1 and SPK2.1 format specifications and test vectors are open (Apache-2.0). An independent decoder exists for SPK1.1, not yet for SPK2.1. The compression engine is closed.</p></div>
+    </div>
+
+    <div class="platforms">
+      <h3 class="sub-title">Platforms</h3>
+      <ul class="plat" role="list">
+        <li><strong>Synology DSM</strong><span class="tag">first target · in development</span></li>
+        <li><strong>Windows</strong><span class="tag">in development</span></li>
+        <li><strong>Other NAS devices</strong><span class="tag tag-muted">to be added later</span></li>
+      </ul>
+      <p class="note">So far the module prototype has been tested on a Linux computer in a 5-day simulation. Deleting old snapshots is not supported yet.</p>
+    </div>
+  </div>
+</section>
+
+<section id="measurements" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span>03</span> Measurements</p>
+      <h2>Measured on public datasets.</h2>
+      <p class="sec-lead">18 slices of log, CSV, SQL and JSON Lines data (177.6 MiB in total); not customer data. Each slice was also compressed with high settings of zstd, xz, brotli and 7-Zip and compared with the smallest result.</p>
+    </div>
+    <div class="stats stats-2">
+      <div class="stat"><span class="stat-v">22.7%</span><span class="stat-l">smaller archives across all 18 slices combined, compared with the smallest result for each slice. Ahead on 13 slices, behind on 5.</span></div>
+      <div class="stat"><span class="stat-v">2.57%</span><span class="stat-l">single file: archive size of a supercomputer's (BlueGene/L) 127 MiB system log, relative to the original. zstd-19 on the same file: 4.46%.</span></div>
+    </div>
+    <ul class="limits" role="list">
+      <li>Of the 5 slices where it is behind, the largest gap is on JSON Lines data (10–22%), mostly against 7-Zip.</li>
+      <li>Encrypted or already compressed data was not measured; no gain is expected there.</li>
+      <li>Speed figures are preliminary measurements from a single Windows computer; speed on NAS hardware has not been measured yet.</li>
+    </ul>
+    <p class="note">Method, datasets and full results: <a href="https://github.com/mustafaferhatimamoglu/structpack">github.com/mustafaferhatimamoglu/structpack</a></p>
+  </div>
+</section>
+
+<section id="who" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span>04</span> Who it is for</p>
+      <h2>For organizations whose backup volume is growing fast.</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 7.5v6M9 10.5h6M9 21v-3h6v3"/></svg>
+        <h3>Hospitals</h3><p>Information system database backups and system logs kept for long periods.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l5 3V10l5 3V6l8 4v11z"/><path d="M3 21h18"/></svg>
+        <h3>Manufacturers</h3><p>Machine and sensor logs, ERP and production database backups.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M12 15c1-.6 2.4-1 4-1 3 0 6 2 6 5"/></svg>
+        <h3>IT resellers</h3><p>Companies that provide NAS and backup services to their customers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pilot" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span>05</span> Pilot</p>
+      <h2>Free for the first 6 months.</h2>
+      <p class="sec-lead">We want to develop StructPack on real backup data. We charge nothing for the first 6 months; in return, we need to review the results and the sample files you approve. Pricing after that has not been set yet.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><h3>What you get</h3><ul class="mini" role="list"><li>Free use for the first 6 months</li><li>Help with installation and use</li><li>Results measured on your own data</li></ul></div>
+      <div class="card"><h3>What we need</h3><ul class="mini" role="list"><li>To see compression and search results</li><li>To review sample files you approve</li><li>Short feedback calls</li></ul></div>
+      <div class="card"><h3>Your data</h3><ul class="mini" role="list"><li>You decide which files are shared</li><li>Files with personal data (patients, customers, employees) are shared only under a written agreement</li><li>How long the files you share with us are kept, and when they are deleted, is agreed in writing</li></ul></div>
+    </div>
+    <p class="note"><strong>How to start:</strong> send an email; in a short call we will talk about your NAS and how your backups are set up.</p>
+  </div>
+</section>
+
+<section id="about" class="sec alt">
+  <div class="wrap status-grid">
+    <div class="sec-head">
+      <p class="eyebrow"><span>06</span> About</p>
+      <h2>A one-person project.</h2>
+      <p class="sec-lead">StructPack is developed solely by Mustafa Ferhat İmamoğlu, a computer engineering graduate of Erciyes University, Türkiye. He has worked in software, systems and R&amp;D since 2019 and has managed organizations' server, NAS and backup infrastructure.</p>
+      <p class="sec-lead">We are looking for a teammate for sales and business development.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Support program</dt><dd>TÜBİTAK BİGG 2027/1 startup program: accepted to Stage 1; funding not yet decided</dd></div>
+      <div><dt>Implementing organization</dt><dd>AGÜ Teknopark, Kayseri, Türkiye</dd></div>
+      <div><dt>Company</dt><dd>Not yet founded; to be founded if funding is approved</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap contact-in">
+    <div>
+      <h2>Interested in trying StructPack on your own backups?</h2>
+      <p>For a pilot, a partnership or questions, send an email.</p>
+    </div>
+    <div class="contact-cta">
+      <a class="btn btn-light" href="mailto:mustafaferhatimamoglu@gmail.com?subject=StructPack%20pilot">
+        <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>
+        Send an email
+      </a>
+      <span class="contact-addr">mustafaferhatimamoglu@gmail.com</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <span class="brand"><svg width="20" height="20" aria-hidden="true"><use href="#i-logo"/></svg><span>StructPack</span></span>
+    <a class="gh-link" href="https://github.com/mustafaferhatimamoglu/structpack">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="gh"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      Open format repository (GitHub)
+    </a>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Mustafa Ferhat İmamoğlu</span>
+    <span>This site uses no cookies, analytics or tracking code. Your email is used only to reply to you.</span>
+  </div>
+</footer>
+
+</body>
+</html>

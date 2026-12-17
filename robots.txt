@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://structpack.zettai.com.tr/sitemap.xml
