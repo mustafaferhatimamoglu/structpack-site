@@ -36,6 +36,7 @@
     <a class="brand" href="#top"><svg width="24" height="24" aria-hidden="true"><use href="#i-logo"/></svg><span>StructPack</span></a>
     <nav class="nav" aria-label="Bölümler">
       <a href="#cozum">Çözüm</a>
+      <a href="#guvence">Güvence</a>
       <a href="#olcumler">Ölçümler</a>
       <a href="#pilot">Pilot</a>
       <a href="#hakkinda">Hakkında</a>
@@ -102,11 +103,11 @@
       <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16M9 4l-3 4 3 4M15 12l3 4-3 4"/></svg>
         <h3>Kayıpsız sıkıştırma</h3><p>Log, SQL, CSV ve JSON gibi yapılandırılmış veri için tasarlandı. Tekrar eden veri bir kez saklanır. Şifreli ya da zaten sıkıştırılmış veride (görüntü, ZIP) kazanç beklenmez.</p></div>
       <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-        <h3>Doğrulama</h3><p>Arşiv paketleri SHA-256 ile denetlenir. Geri yüklenen dosyanın özeti tutmazsa dosya yazılmaz. İkinci bir kopya (ikinci NAS ya da harici disk) varsa, bozuk paket oradan alınarak onarılır. Bu, prototipte bir pakete bilerek hata eklenerek denendi.</p></div>
+        <h3>Doğrulama</h3><p>Arşiv paketleri SHA-256 ile denetlenir. Geri yüklenen dosyanın özeti tutmazsa dosya yazılmaz. İkinci bir kopya (ikinci NAS ya da harici disk) varsa, bozuk paket oradan alınarak onarılır. Bu, prototipte bir pakete bilerek hata eklenerek denendi. Ayrıntılar: <a href="#guvence">Veri güvencesi</a>.</p></div>
       <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
         <h3>Arşivde arama</h3><p>Nadir bir kayıt aranırken arşivin yalnızca ilgili bölümleri açılır. Arşivde olmayan bir metnin kısmi araması ise tüm bölümleri açar ve dosyayı baştan sona açıp taramaktan daha yavaştır.</p></div>
       <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>
-        <h3>Açık format</h3><p>SPK1.1 ve SPK2.1 format tanımları ve test vektörleri açıktır (Apache-2.0). SPK1.1 için bağımsız bir çözücü var; SPK2.1 için henüz yok. Sıkıştırma motoru kapalıdır.</p></div>
+        <h3>Açık format</h3><p>SPK1.1 ve SPK2.1 format tanımları ve test vektörleri açıktır (Apache-2.0). SPK1.1 için bağımsız çözücü açık depoda; SPK2.1 için bağımsız çözücü yazıldı, henüz yayımlanmadı. Sıkıştırma motoru kapalıdır.</p></div>
     </div>
 
     <div class="platforms">
@@ -123,10 +124,32 @@
   </div>
 </section>
 
-<section id="olcumler" class="sec">
+<section id="guvence" class="sec">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow"><span>03</span> Ölçümler</p>
+      <p class="eyebrow"><span>03</span> Veri güvencesi</p>
+      <h2>Verinizin bozulmadığını bize güvenmeden denetleyebilirsiniz.</h2>
+      <p class="sec-lead">StructPack her adımda verinin bozulmadığını kendisi denetler. İsterseniz siz de kendi makinenizde, kendi verinizle denetlersiniz.</p>
+    </div>
+    <div class="grid-2c">
+      <div class="card"><h3>Orijinal dosyalara dokunmaz</h3><p>Modül yedek klasörünüzü yalnızca okur, yalnızca kendi arşiv klasörüne yazar. Pilot, verinizin bir kopyasıyla başlar.</p></div>
+      <div class="card"><h3>Sıkıştırdıktan sonra geri açar</h3><p>Her paket sıkıştırıldıktan hemen sonra geri açılır ve SHA-256 özeti orijinalle karşılaştırılır. Tutmazsa sıkıştırılmış hâli kullanılmaz, önceki paket olduğu gibi kalır.</p></div>
+      <div class="card"><h3>Her parçada ayrı özet</h3><p>Arşivdeki her bölütün ve bütün dosyanın SHA-256 özeti saklanır; açarken hepsi denetlenir. Test arşivlerinde 1,1 milyondan fazla rastgele bozma denendi: program ya hata verdi ya da orijinali verdi, hiçbirinde yanlış veri çıkmadı.</p></div>
+      <div class="card"><h3>Düzenli denetim ve onarım</h3><p>Geri yüklenen dosyanın özeti tutmazsa dosya yazılmaz. Paketler gece görevinde açılıp denetlenir; ikinci bir kopya varsa bozuk paket oradan onarılır.</p></div>
+      <div class="card"><h3>Tek bir programa bağlı değil</h3><p>Format tanımı ve test vektörleri açıktır (Apache-2.0). Yalnızca bu tanım okunarak yazılmış ikinci, bağımsız bir çözücü 75 test vektörünün hepsini geçti ve gerçek veride bayt bayt aynı sonucu verdi.</p></div>
+      <div class="card"><h3>Kendi makinenizde deneyin</h3><p>Doğrulama paketi verinizin bir kopyasını sıkıştırır, iki ayrı çözücüyle geri açar ve özetleri orijinalle karşılaştırır. Veri dışarı çıkmaz; rapor dosya adı ya da içerik taşımaz.</p></div>
+    </div>
+    <ul class="limits" role="list">
+      <li>Planlanan, henüz yapılmadı: SPK2.1 bağımsız çözücüsünün açık depoda yayımlanması ve bir üniversite ya da Teknopark uzmanının bağımsız denetimi.</li>
+      <li>Sıkıştırma ikinci bir yedek kopyanın yerini tutmaz; disk arızasına karşı ikinci kopya yine gerekir.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="olcumler" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span>04</span> Ölçümler</p>
       <h2>Kamuya açık veri setlerinde ölçüldü.</h2>
       <p class="sec-lead">Log, CSV, SQL ve JSON Lines türünde 18 veri dilimi (toplam 177,6 MiB); müşteri verisi değil. Her dilim zstd, xz, brotli ve 7-Zip'in yüksek ayarlarıyla da sıkıştırıldı ve en küçük sonuçla karşılaştırıldı.</p>
     </div>
@@ -143,10 +166,10 @@
   </div>
 </section>
 
-<section id="kimler" class="sec alt">
+<section id="kimler" class="sec">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow"><span>04</span> Kimler için</p>
+      <p class="eyebrow"><span>05</span> Kimler için</p>
       <h2>Yedek hacmi hızla artan kurumlar için.</h2>
     </div>
     <div class="grid-3">
@@ -160,10 +183,10 @@
   </div>
 </section>
 
-<section id="pilot" class="sec">
+<section id="pilot" class="sec alt">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow"><span>05</span> Pilot</p>
+      <p class="eyebrow"><span>06</span> Pilot</p>
       <h2>İlk 6 ay ücretsiz.</h2>
       <p class="sec-lead">StructPack'i gerçek yedek verisinde geliştirmek istiyoruz. İlk 6 ay ücret almıyoruz; karşılığında sonuçları ve izin verdiğiniz örnek dosyaları incelememiz gerekiyor. Sonrası için fiyat henüz belirlenmedi.</p>
     </div>
@@ -176,10 +199,10 @@
   </div>
 </section>
 
-<section id="hakkinda" class="sec alt">
+<section id="hakkinda" class="sec">
   <div class="wrap status-grid">
     <div class="sec-head">
-      <p class="eyebrow"><span>06</span> Hakkında</p>
+      <p class="eyebrow"><span>07</span> Hakkında</p>
       <h2>Tek kişilik bir proje.</h2>
       <p class="sec-lead">StructPack'i Mustafa Ferhat İmamoğlu tek başına geliştiriyor. Erciyes Üniversitesi Bilgisayar Mühendisliği mezunu; 2019'dan beri yazılım, sistem ve Ar-Ge alanında çalışıyor, kurumların sunucu, NAS ve yedekleme altyapısını yönetti.</p>
       <p class="sec-lead">Satış ve iş geliştirme tarafında ekip arkadaşı arıyoruz.</p>
