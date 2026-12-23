@@ -36,6 +36,7 @@
     <a class="brand" href="#top"><svg width="24" height="24" aria-hidden="true"><use href="#i-logo"/></svg><span>StructPack</span></a>
     <nav class="nav" aria-label="Sections">
       <a href="#solution">Solution</a>
+      <a href="#assurance">Assurance</a>
       <a href="#measurements">Measurements</a>
       <a href="#pilot">Pilot</a>
       <a href="#about">About</a>
@@ -102,11 +103,11 @@
       <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16M9 4l-3 4 3 4M15 12l3 4-3 4"/></svg>
         <h3>Lossless compression</h3><p>Designed for structured data such as logs, SQL, CSV and JSON. Duplicate data is stored once. No gain is expected on encrypted or already compressed data (images, ZIP).</p></div>
       <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-        <h3>Verification</h3><p>Archive packs are checked with SHA-256. If a restored file's hash does not match, the file is not written. If a second copy exists (another NAS or an external disk), a damaged pack is repaired from it. This was tested in the prototype by deliberately corrupting a pack.</p></div>
+        <h3>Verification</h3><p>Archive packs are checked with SHA-256. If a restored file's hash does not match, the file is not written. If a second copy exists (another NAS or an external disk), a damaged pack is repaired from it. This was tested in the prototype by deliberately corrupting a pack. Details: <a href="#assurance">Data assurance</a>.</p></div>
       <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
         <h3>Search inside archives</h3><p>When looking up a rare record, only the relevant sections of the archive are opened. A substring search for text that is not in the archive opens every section and is slower than decompressing and scanning the whole file.</p></div>
       <div class="card"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>
-        <h3>Open format</h3><p>The SPK1.1 and SPK2.1 format specifications and test vectors are open (Apache-2.0). An independent decoder exists for SPK1.1, not yet for SPK2.1. The compression engine is closed.</p></div>
+        <h3>Open format</h3><p>The SPK1.1 and SPK2.1 format specifications and test vectors are open (Apache-2.0). An independent SPK1.1 decoder is in the open repository; an independent SPK2.1 decoder has been written but not published yet. The compression engine is closed.</p></div>
     </div>
 
     <div class="platforms">
@@ -123,10 +124,32 @@
   </div>
 </section>
 
-<section id="measurements" class="sec">
+<section id="assurance" class="sec">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow"><span>03</span> Measurements</p>
+      <p class="eyebrow"><span>03</span> Data assurance</p>
+      <h2>You can check that your data is intact without having to trust us.</h2>
+      <p class="sec-lead">StructPack checks at every step that the data is intact. If you want, you can check it yourself too, on your own machine with your own data.</p>
+    </div>
+    <div class="grid-2c">
+      <div class="card"><h3>Your original files are not touched</h3><p>The module only reads your backup folder and only writes to its own archive folder. A pilot starts with a copy of your data.</p></div>
+      <div class="card"><h3>Decompressed again right after compression</h3><p>Each pack is decompressed right after it is compressed, and its SHA-256 hash is compared with the original. If they differ, the compressed version is not used and the previous pack stays as it was.</p></div>
+      <div class="card"><h3>A separate hash for every part</h3><p>The archive stores a SHA-256 hash for every segment and for the whole file, and all of them are checked on decompression. More than 1.1 million random corruptions were tried on test archives: the program either reported an error or returned the original, and never produced wrong data.</p></div>
+      <div class="card"><h3>Regular checks and repair</h3><p>If a restored file's hash does not match, the file is not written. Packs are decompressed and checked by a nightly task; if a second copy exists, a damaged pack is repaired from it.</p></div>
+      <div class="card"><h3>Not tied to one program</h3><p>The format specification and test vectors are open (Apache-2.0). A second, independent decoder written only from that specification passed all 75 test vectors and gave byte-identical results on real data.</p></div>
+      <div class="card"><h3>Try it on your own machine</h3><p>The verification kit compresses a copy of your data, decompresses it with two separate decoders and compares the hashes with the original. No data leaves your machine, and the report contains no file names or content.</p></div>
+    </div>
+    <ul class="limits" role="list">
+      <li>Planned, not done yet: publishing the independent SPK2.1 decoder in the open repository, and an independent check by a university or Technopark expert.</li>
+      <li>Compression does not replace a second backup copy; you still need one against disk failure.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="measurements" class="sec alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow"><span>04</span> Measurements</p>
       <h2>Measured on public datasets.</h2>
       <p class="sec-lead">18 slices of log, CSV, SQL and JSON Lines data (177.6 MiB in total); not customer data. Each slice was also compressed with high settings of zstd, xz, brotli and 7-Zip and compared with the smallest result.</p>
     </div>
@@ -143,10 +166,10 @@
   </div>
 </section>
 
-<section id="who" class="sec alt">
+<section id="who" class="sec">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow"><span>04</span> Who it is for</p>
+      <p class="eyebrow"><span>05</span> Who it is for</p>
       <h2>For organizations whose backup volume is growing fast.</h2>
     </div>
     <div class="grid-3">
@@ -160,10 +183,10 @@
   </div>
 </section>
 
-<section id="pilot" class="sec">
+<section id="pilot" class="sec alt">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow"><span>05</span> Pilot</p>
+      <p class="eyebrow"><span>06</span> Pilot</p>
       <h2>Free for the first 6 months.</h2>
       <p class="sec-lead">We want to develop StructPack on real backup data. We charge nothing for the first 6 months; in return, we need to review the results and the sample files you approve. Pricing after that has not been set yet.</p>
     </div>
@@ -176,10 +199,10 @@
   </div>
 </section>
 
-<section id="about" class="sec alt">
+<section id="about" class="sec">
   <div class="wrap status-grid">
     <div class="sec-head">
-      <p class="eyebrow"><span>06</span> About</p>
+      <p class="eyebrow"><span>07</span> About</p>
       <h2>A one-person project.</h2>
       <p class="sec-lead">StructPack is developed solely by Mustafa Ferhat İmamoğlu, a computer engineering graduate of Erciyes University, Türkiye. He has worked in software, systems and R&amp;D since 2019 and has managed organizations' server, NAS and backup infrastructure.</p>
       <p class="sec-lead">We are looking for a teammate for sales and business development.</p>
